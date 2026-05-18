@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Intelligent Service",
+    "description": "Postman collection for FastAPI ML Service and Express.js Integration Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "fastapi_url", "value": "http://localhost:3121" },
+    { "key": "express_url", "value": "http://localhost:3122" },
+    { "key": "jwt_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "FastAPI - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{fastapi_url}}/health"
+      }
+    },
+    {
+      "name": "FastAPI - Auth Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.access_token) {",
+              "  pm.collectionVariables.set('jwt_token', json.access_token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "admin", "type": "text" },
+            { "key": "password", "value": "change-me", "type": "text" },
+            { "key": "grant_type", "value": "password", "type": "text" }
+          ]
+        },
+        "url": "{{fastapi_url}}/auth/token"
+      }
+    },
+    {
+      "name": "FastAPI - Predict",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4.1,\n  \"size\": \"1001 to 5000 employees\",\n  \"type_of_ownership\": \"Company - Private\",\n  \"industry\": \"Information Technology\",\n  \"sector\": \"Technology\",\n  \"revenue\": \"$1 to $5 billion (USD)\",\n  \"job_title\": \"Data Scientist\",\n  \"location\": \"New York, NY\"\n}"
+        },
+        "url": "{{fastapi_url}}/predict"
+      }
+    },
+    {
+      "name": "FastAPI - Batch Predict",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"rating\": 4.1,\n      \"size\": \"1001 to 5000 employees\",\n      \"type_of_ownership\": \"Company - Private\",\n      \"industry\": \"Information Technology\",\n      \"sector\": \"Technology\",\n      \"revenue\": \"$1 to $5 billion (USD)\",\n      \"job_title\": \"Data Scientist\",\n      \"location\": \"New York, NY\"\n    }\n  ]\n}"
+        },
+        "url": "{{fastapi_url}}/batch-predict"
+      }
+    },
+    {
+      "name": "FastAPI - Model Metadata",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": "{{fastapi_url}}/model/metadata"
+      }
+    },
+    {
+      "name": "Express - Health",
+      "request": {
+        "method": "GET",
+        "url": "{{express_url}}/health"
+      }
+    },
+    {
+      "name": "Express - Salary Prediction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4.1,\n  \"size\": \"1001 to 5000 employees\",\n  \"type_of_ownership\": \"Company - Private\",\n  \"industry\": \"Information Technology\",\n  \"sector\": \"Technology\",\n  \"revenue\": \"$1 to $5 billion (USD)\",\n  \"job_title\": \"Data Scientist\",\n  \"location\": \"New York, NY\"\n}"
+        },
+        "url": "{{express_url}}/api/salary-prediction"
+      }
+    },
+    {
+      "name": "Express - Batch Salary Prediction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"rating\": 4.1,\n      \"size\": \"1001 to 5000 employees\",\n      \"type_of_ownership\": \"Company - Private\",\n      \"industry\": \"Information Technology\",\n      \"sector\": \"Technology\",\n      \"revenue\": \"$1 to $5 billion (USD)\",\n      \"job_title\": \"Data Scientist\",\n      \"location\": \"New York, NY\"\n    }\n  ]\n}"
+        },
+        "url": "{{express_url}}/api/salary-prediction/batch"
+      }
+    },
+    {
+      "name": "Express - Circuit Breaker State",
+      "request": {
+        "method": "GET",
+        "url": "{{express_url}}/api/circuit-breaker"
+      }
+    }
+  ]
+}

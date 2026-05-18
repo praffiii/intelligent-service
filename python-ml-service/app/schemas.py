@@ -1,11 +1,6 @@
 from pydantic import BaseModel, Field
 
 
-class TokenRequest(BaseModel):
-    username: str = Field(..., examples=["admin"])
-    password: str = Field(..., examples=["change-me"])
-
-
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
