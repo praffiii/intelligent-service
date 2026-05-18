@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 class TokenRequest(BaseModel):
     username: str = Field(..., examples=["admin"])
-    password: str = Field(..., examples=["admin123"])
+    password: str = Field(..., examples=["change-me"])
 
 
 class TokenResponse(BaseModel):
