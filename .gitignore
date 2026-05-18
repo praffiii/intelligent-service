@@ -16,6 +16,7 @@ Thumbs.db
 *.tmp
 coverage/
 .nyc_output/
+node_modules/
 
 # Python
 __pycache__/

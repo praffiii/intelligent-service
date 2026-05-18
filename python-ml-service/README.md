@@ -53,6 +53,20 @@ Target prediksi:
 
 - `average_salary`, hasil cleaning dari kolom `Salary Estimate`.
 
+## Environment Variables
+
+Salin `.env.example` menjadi `.env` jika ingin mengubah konfigurasi lokal.
+
+| Variable | Default | Keterangan |
+| --- | --- | --- |
+| `DEMO_USERNAME` | `admin` | Username demo untuk JWT |
+| `DEMO_PASSWORD` | `change-me` | Password demo untuk JWT |
+| `JWT_SECRET_KEY` | `change-me-before-production` | Secret key JWT |
+| `REDIS_HOST` | `localhost` | Host Redis |
+| `REDIS_PORT` | `6379` | Port Redis |
+| `REDIS_DB` | `0` | Database Redis |
+| `CACHE_TTL_SECONDS` | `3600` | TTL cache prediksi |
+
 ## Menjalankan FastAPI Service
 
 Pastikan model sudah tersedia di `models/salary_model.pkl`, lalu jalankan:
