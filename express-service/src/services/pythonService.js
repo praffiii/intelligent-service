@@ -37,9 +37,15 @@ async function getAuthToken() {
     return tokenCache.accessToken;
   }
 
-  const response = await client.post('/auth/token', {
-    username: PYTHON_AUTH_USERNAME,
-    password: PYTHON_AUTH_PASSWORD,
+  const formData = new URLSearchParams();
+  formData.append('username', PYTHON_AUTH_USERNAME);
+  formData.append('password', PYTHON_AUTH_PASSWORD);
+  formData.append('grant_type', 'password');
+
+  const response = await client.post('/auth/token', formData, {
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
   });
 
   tokenCache = {

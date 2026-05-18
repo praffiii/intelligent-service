@@ -1,4 +1,5 @@
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 
 from app.auth import authenticate_user, create_access_token, verify_token
 from app.cache import build_cache_key, get_cached_prediction, set_cached_prediction
@@ -8,7 +9,6 @@ from app.schemas import (
     BatchPredictionResponse,
     PredictionResponse,
     SalaryPredictionInput,
-    TokenRequest,
     TokenResponse,
 )
 
@@ -35,14 +35,14 @@ def health_check() -> dict:
 
 
 @app.post("/auth/token", response_model=TokenResponse)
-def login(request: TokenRequest) -> TokenResponse:
-    if not authenticate_user(request.username, request.password):
+def login(form_data: OAuth2PasswordRequestForm = Depends()) -> TokenResponse:
+    if not authenticate_user(form_data.username, form_data.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password",
         )
 
-    token = create_access_token(subject=request.username)
+    token = create_access_token(subject=form_data.username)
     return TokenResponse(access_token=token)
 
 
@@ -56,7 +56,8 @@ def predict(
 
     cached = get_cached_prediction(cache_key)
     if cached is not None:
-        return PredictionResponse(**cached, cached=True)
+        cached["cached"] = True
+        return PredictionResponse(**cached)
 
     predicted_salary = predict_salary(payload)
     response = PredictionResponse(predicted_salary=predicted_salary, cached=False)
@@ -84,7 +85,8 @@ def batch_predict(
         cache_key = build_cache_key("salary-predict", payload)
         cached = get_cached_prediction(cache_key)
         if cached is not None:
-            predictions.append(PredictionResponse(**cached, cached=True))
+            cached["cached"] = True
+            predictions.append(PredictionResponse(**cached))
         else:
             predictions.append(None)  # type: ignore[arg-type]
             missing_payloads.append(payload)

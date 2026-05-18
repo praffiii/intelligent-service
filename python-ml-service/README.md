@@ -83,14 +83,14 @@ http://localhost:3121/docs
 
 ## Demo Authentication
 
-Ambil token melalui endpoint `POST /auth/token` dengan body:
+Ambil token melalui Swagger UI dengan tombol **Authorize**:
 
-```json
-{
-  "username": "admin",
-  "password": "change-me"
-}
+```text
+username: admin
+password: change-me
 ```
+
+Atau panggil endpoint `POST /auth/token` menggunakan form field `username` dan `password`.
 
 Untuk mengganti kredensial demo dan JWT secret, set environment variable `DEMO_USERNAME`, `DEMO_PASSWORD`, dan `JWT_SECRET_KEY`.
 
