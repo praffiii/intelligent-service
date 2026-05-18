@@ -16,3 +16,14 @@ Thumbs.db
 *.tmp
 coverage/
 .nyc_output/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local ML artifacts and datasets
+python-ml-service/data/
+python-ml-service/models/
+*.pkl
