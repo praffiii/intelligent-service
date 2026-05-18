@@ -1,0 +1,17 @@
+{
+  "name": "intelligent-service",
+  "version": "1.0.0",
+  "description": "Integrated microservice project with FastAPI ML service and Express.js integration service",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n fastapi,express -c blue,green \"npm run dev:python\" \"npm run dev:express\"",
+    "dev:python": "cd python-ml-service && ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 3121 --reload",
+    "dev:express": "cd express-service && npm run dev",
+    "start": "concurrently -n fastapi,express -c blue,green \"npm run start:python\" \"npm run start:express\"",
+    "start:python": "cd python-ml-service && ./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 3121",
+    "start:express": "cd express-service && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
