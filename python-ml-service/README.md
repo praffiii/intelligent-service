@@ -52,3 +52,44 @@ Fitur yang digunakan:
 Target prediksi:
 
 - `average_salary`, hasil cleaning dari kolom `Salary Estimate`.
+
+## Menjalankan FastAPI Service
+
+Pastikan model sudah tersedia di `models/salary_model.pkl`, lalu jalankan:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 3121 --reload
+```
+
+Swagger UI tersedia di:
+
+```text
+http://localhost:3121/docs
+```
+
+## Demo Authentication
+
+Ambil token melalui endpoint `POST /auth/token` dengan body:
+
+```json
+{
+  "username": "admin",
+  "password": "change-me"
+}
+```
+
+Untuk mengganti kredensial demo dan JWT secret, set environment variable `DEMO_USERNAME`, `DEMO_PASSWORD`, dan `JWT_SECRET_KEY`.
+
+Gunakan token untuk endpoint prediksi:
+
+```http
+Authorization: Bearer <token>
+```
+
+## Endpoint
+
+- `GET /health`
+- `POST /auth/token`
+- `POST /predict`
+- `POST /batch-predict`
+- `GET /model/metadata`
